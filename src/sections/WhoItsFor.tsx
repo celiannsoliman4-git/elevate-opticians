@@ -3,7 +3,7 @@ import { whoWeServe } from "@/data/programs"
 export function WhoItsFor() {
   return (
     <section className="bg-gold/15 pb-20 sm:pb-24">
-      <div className="mx-auto max-w-4xl px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <h3 className="font-display text-2xl font-bold text-ink sm:text-3xl">
           Wherever you are in the journey, there's a seat for you
         </h3>

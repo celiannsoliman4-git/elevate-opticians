@@ -244,7 +244,7 @@ export function Nav() {
       <header className="sticky top-0 z-50 border-b border-white/10 bg-ink">
         {/* Utility strip: social + the free promise, kept out of the main bar */}
         <div className="hidden border-b border-white/10 lg:block">
-          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 lg:px-10">
+          <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-2 lg:px-10">
             <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-white/45">
               100% Free · Open to Every Optician
             </p>
@@ -252,7 +252,7 @@ export function Nav() {
           </div>
         </div>
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3.5 lg:px-10">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-6 py-3.5 lg:px-10">
           <Logo />
           <DesktopNav />
           <div className="hidden lg:block">

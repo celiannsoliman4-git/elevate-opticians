@@ -8,7 +8,7 @@ export function EducationPartners() {
 
   return (
     <section id="education-partners" className="bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="mx-auto max-w-2xl text-center">
           <p className="text-xs font-medium uppercase tracking-[0.32em] text-ink/60">
             Partners

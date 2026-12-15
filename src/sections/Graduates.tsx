@@ -11,7 +11,7 @@ function LinkedinIcon({ className }: { className?: string }) {
 export function Graduates() {
   return (
     <section id="our-opticians" className="bg-white pb-12 pt-20 sm:pb-16 sm:pt-24">
-      <div className="mx-auto max-w-5xl px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <p className="text-xs font-medium uppercase tracking-[0.32em] text-ink/60">
           Our Opticians
         </p>

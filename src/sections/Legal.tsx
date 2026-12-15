@@ -3,7 +3,7 @@ import { JOIN_EMAIL } from "@/data/programs"
 export function Legal() {
   return (
     <section id="legal" className="bg-white py-20 sm:py-24">
-      <div className="mx-auto max-w-2xl px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <h2 className="font-display text-2xl font-bold text-ink sm:text-3xl">
           Legal notice &amp; privacy.
         </h2>

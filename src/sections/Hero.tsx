@@ -15,7 +15,7 @@ export function Hero() {
         aria-hidden
       />
 
-      <div className="relative mx-auto grid max-w-7xl gap-16 px-6 pb-20 pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:px-10 lg:pb-28 lg:pt-24">
+      <div className="relative mx-auto grid max-w-6xl gap-16 px-6 pb-20 pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:px-10 lg:pb-28 lg:pt-24">
         <div>
           <p className="mb-6 text-xs font-medium uppercase tracking-[0.3em] text-gold">
             Serving Opticians Nationwide
@@ -61,7 +61,7 @@ export function Hero() {
       </div>
 
       <div className="relative border-t border-white/10 bg-ink/60">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-5 text-xs uppercase tracking-[0.22em] text-white/55 lg:px-10">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-5 text-xs uppercase tracking-[0.22em] text-white/55 lg:px-10">
           <span>Founded 2020</span>
           <span className="h-1 w-1 rounded-full bg-white/25" />
           <span>6+ Years of Mentorship</span>

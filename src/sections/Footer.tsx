@@ -65,7 +65,7 @@ export function Footer() {
   const year = new Date().getFullYear()
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 py-14 lg:px-10">
         <div className="grid gap-12 lg:grid-cols-[1.2fr_2fr]">
           <div>
             <a href="/#top" className="flex items-center gap-3">

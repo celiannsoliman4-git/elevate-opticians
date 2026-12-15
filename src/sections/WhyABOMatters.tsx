@@ -10,7 +10,7 @@ export function WhyABOMatters() {
 
   return (
     <section id="certification" className="bg-gold/15 pb-12 pt-20 sm:pb-16 sm:pt-24">
-      <div className="mx-auto max-w-4xl px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <p className="text-xs font-medium uppercase tracking-[0.32em] text-ink/60">
           Certification &amp; Community
         </p>

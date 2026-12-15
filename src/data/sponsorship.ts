@@ -81,13 +81,23 @@ export const featuredSponsor: {
   logo: string
   tagline?: string
   blurb?: string
+  highlights?: string[]
   url?: string
 } | null = {
   name: "K-Mars Optical",
   logo: "/partners/k-mars-optical.png",
   tagline: "Your Lab Partner",
   blurb:
-    "K-Mars Optical backs Elevate Opticians so that certification prep stays free for every optician who needs it.",
+    "K-Mars Optical has been an advanced optical laboratory, stock lens developer, and wholesaler since 1995. Their sponsorship helps keep certification prep free for every optician who needs it.",
+  // Capability facts only. Specific discounts, rebate amounts, and package
+  // pricing are deliberately left off the site: they change often, and a
+  // 501(c)(3) acknowledging a sponsor is treated differently from one running
+  // priced advertising. Anyone interested is sent to K-Mars directly.
+  highlights: [
+    "Optical laboratory, stock lens developer, and wholesaler since 1995",
+    "Partner lab for VSP, IOT, Seiko, Hoya, and Shamir",
+    "Averages about 2.5 business days on complete jobs with AR coating",
+  ],
   url: "https://kmarsoptical.com",
 }
 

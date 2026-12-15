@@ -55,7 +55,7 @@ function PersonCard({ person, photo }: { person: Person; photo: string }) {
 export function Founder() {
   return (
     <section className="bg-white pb-20 sm:pb-24">
-      <div className="mx-auto max-w-5xl px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <p className="text-xs font-medium uppercase tracking-[0.32em] text-ink/60">
           The People Behind It
         </p>

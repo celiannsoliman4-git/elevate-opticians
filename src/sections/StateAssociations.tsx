@@ -26,7 +26,7 @@ const pipeline = [
 export function StateAssociations() {
   return (
     <section id="state-associations" className="bg-ink py-20 text-white sm:py-24">
-      <div className="mx-auto max-w-5xl px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="max-w-2xl">
           <div className="flex items-center gap-2 text-gold">
             <Map className="size-5" strokeWidth={1.75} />

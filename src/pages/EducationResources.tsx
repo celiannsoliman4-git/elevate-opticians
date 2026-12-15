@@ -4,7 +4,7 @@ import { resources } from "@/data/resources"
 export function EducationResources() {
   return (
     <section id="resources" className="bg-gold/15 py-20 sm:py-24">
-      <div className="mx-auto max-w-4xl px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <p className="text-xs font-medium uppercase tracking-[0.32em] text-ink/60">
           Keep Learning
         </p>

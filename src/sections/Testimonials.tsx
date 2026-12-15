@@ -13,7 +13,7 @@ export function Testimonials() {
 
   return (
     <section className="bg-white pb-20 sm:pb-24">
-      <div className="mx-auto max-w-3xl px-6 lg:px-10">
+      <div className="mx-auto max-w-6xl px-6 lg:px-10">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h3 className="font-display text-xl font-bold text-ink">

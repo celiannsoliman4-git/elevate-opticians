@@ -1,7 +1,8 @@
 import { Hero } from "@/sections/Hero"
-import { HomeTiles } from "@/sections/HomeTiles"
+import { QuickLinks } from "@/sections/QuickLinks"
 import { Mission } from "@/sections/Mission"
 import { Founder } from "@/sections/Founder"
+import { Sponsor } from "@/sections/Sponsor"
 import { EducationPartners } from "@/sections/EducationPartners"
 import { PartnerLogos } from "@/sections/PartnerLogos"
 import { EducationResources } from "@/pages/EducationResources"
@@ -21,9 +22,10 @@ export function Home() {
   return (
     <>
       <Hero />
-      <HomeTiles />
+      <QuickLinks />
       <Mission />
       <Founder />
+      <Sponsor />
       <EducationPartners />
       <PartnerLogos />
       <EducationResources />
