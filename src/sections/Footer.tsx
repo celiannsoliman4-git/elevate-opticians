@@ -24,6 +24,7 @@ const linkGroups: { heading: string; links: { href: string; label: string }[] }[
     heading: "Support Us",
     links: [
       { href: "/#state-associations", label: "For Associations" },
+      { href: "/#sponsors", label: "Our Sponsors" },
       { href: "/#sponsorship", label: "Sponsorship & Donations" },
       { href: "/#shop", label: "Shop" },
     ],

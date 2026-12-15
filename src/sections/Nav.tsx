@@ -2,6 +2,7 @@ import { useState } from "react"
 import { Link } from "react-router-dom"
 import {
   ChevronDown,
+  Award,
   Menu,
   X,
   Heart,
@@ -100,6 +101,7 @@ const navGroups: { label: string; href: string; items?: NavItem[] }[] = [
     label: "Support Us",
     href: "#sponsorship",
     items: [
+      { href: "#sponsors", label: "Our Sponsors", icon: Award },
       { href: "#sponsorship", label: "Sponsorship & Donations", icon: Handshake },
       { href: "#shop", label: "Shop", icon: ShoppingBag },
     ],
@@ -115,6 +117,7 @@ const links: NavItem[] = [
   { href: "#news", label: "News & Calendar", icon: Newspaper },
   { href: "#certification", label: "Get Certified", icon: GraduationCap },
   { href: "#state-associations", label: "For Associations", icon: Map },
+  { href: "#sponsors", label: "Our Sponsors", icon: Award },
   { href: "#sponsorship", label: "Support Us", icon: Handshake },
   { href: "#shop", label: "Shop", icon: ShoppingBag },
   { href: "#our-opticians", label: "Our Opticians", icon: GraduationCap },
