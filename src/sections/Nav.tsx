@@ -260,7 +260,7 @@ export function Nav() {
           <DesktopNav />
           <div className="hidden lg:block">
             <Button asChild className="bg-white text-ink hover:bg-gold">
-              <a href="/#join">Join Free</a>
+              <a href="/#join">Join Us</a>
             </Button>
           </div>
           <button
@@ -303,7 +303,7 @@ export function Nav() {
             </nav>
             <Button asChild className="w-full bg-white text-ink hover:bg-white/90">
               <a href="/#join" onClick={() => setOpen(false)}>
-                Join Free
+                Join Us
               </a>
             </Button>
           </div>

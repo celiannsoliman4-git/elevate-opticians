@@ -72,8 +72,18 @@
   * {
     @apply border-border;
   }
-  html {
-    scroll-behavior: smooth;
+  /* No smooth scroll: anchor jumps across a long page animate the whole
+     distance, which reads as the page swiping up and down on every click. */
+  section[id],
+  [id="top"] {
+    /* Clear the sticky header so a jumped-to heading isn't hidden under it. */
+    scroll-margin-top: 4.5rem;
+  }
+  @media (min-width: 1024px) {
+    section[id],
+    [id="top"] {
+      scroll-margin-top: 7rem;
+    }
   }
   body {
     @apply bg-background text-foreground antialiased;
