@@ -75,31 +75,44 @@ export const sponsorAnOptician = {
 // change `partnersHeading` if a formal sponsorship is in place.
 export const partnersHeading = "Organizations we work with"
 
-// Given top billing above the supporter grid. Set to null when there isn't one.
-export const featuredSponsor: {
+// PAID sponsors — kept entirely separate from `partnerLogos` below, which are
+// volunteer and pro-bono supporters. Never merge the two lists.
+//
+// Scaling: mark one `featured: true` for the large lead treatment; every other
+// entry renders as an equal logo panel in the row beneath. Only `name`, `logo`
+// and `url` are needed for a plain panel.
+export type Sponsor = {
   name: string
   logo: string
+  url?: string
   tagline?: string
   blurb?: string
   highlights?: string[]
-  url?: string
-} | null = {
-  name: "K-Mars Optical",
-  logo: "/partners/k-mars-optical.png",
-  tagline: "Your Lab Partner",
-  blurb:
-    "K-Mars Optical has been an advanced optical laboratory, stock lens developer, and wholesaler since 1995. Their sponsorship helps keep certification prep free for every optician who needs it.",
-  // Capability facts only. Specific discounts, rebate amounts, and package
-  // pricing are deliberately left off the site: they change often, and a
-  // 501(c)(3) acknowledging a sponsor is treated differently from one running
-  // priced advertising. Anyone interested is sent to K-Mars directly.
-  highlights: [
-    "Optical laboratory, stock lens developer, and wholesaler since 1995",
-    "Partner lab for VSP, IOT, Seiko, Hoya, and Shamir",
-    "Averages about 2.5 business days on complete jobs with AR coating",
-  ],
-  url: "https://kmarsoptical.com",
+  featured?: boolean
 }
+
+export const sponsorsHeading = "Sponsors who make this possible"
+
+export const sponsors: Sponsor[] = [
+  {
+    name: "K-Mars Optical",
+    logo: "/partners/k-mars-optical.png",
+    tagline: "Your Lab Partner",
+    blurb:
+      "K-Mars Optical has been an advanced optical laboratory, stock lens developer, and wholesaler since 1995. Their sponsorship helps keep certification prep free for every optician who needs it.",
+    // Capability facts only. Specific discounts, rebate amounts, and package
+    // pricing are deliberately left off the site: they change often, and a
+    // 501(c)(3) acknowledging a sponsor is treated differently from one running
+    // priced advertising. Anyone interested is sent to K-Mars directly.
+    highlights: [
+      "Optical laboratory, stock lens developer, and wholesaler since 1995",
+      "Partner lab for VSP, IOT, Seiko, Hoya, and Shamir",
+      "Averages about 2.5 business days on complete jobs with AR coating",
+    ],
+    url: "https://kmarsoptical.com",
+    featured: true,
+  },
+]
 
 // `role` is a short category label shown under the logo. Leave it off for any
 // organization whose brand guidelines don't allow an accompanying description.

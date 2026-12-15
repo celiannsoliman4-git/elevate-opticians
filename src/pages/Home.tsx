@@ -25,7 +25,6 @@ export function Home() {
       <QuickLinks />
       <Mission />
       <Founder />
-      <Sponsor />
       <EducationPartners />
       <PartnerLogos />
       <EducationResources />
@@ -33,6 +32,7 @@ export function Home() {
       <WhyABOMatters />
       <WhoItsFor />
       <StateAssociations />
+      <Sponsor />
       <Sponsorship />
       <Shop />
       <Graduates />

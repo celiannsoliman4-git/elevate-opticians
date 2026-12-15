@@ -1,5 +1,5 @@
 import { ExternalLink, Newspaper } from "lucide-react"
-import { posts } from "@/data/posts"
+import { posts, type Post } from "@/data/posts"
 import { JOIN_EMAIL } from "@/data/programs"
 import { EventCalendar } from "@/pages/EventCalendar"
 
@@ -13,6 +13,133 @@ function formatDate(iso: string) {
     day: "numeric",
     year: "numeric",
   })
+}
+
+function Meta({
+  post,
+  dark = false,
+}: {
+  post: Post
+  dark?: boolean
+}) {
+  return (
+    <div className="flex flex-wrap items-center gap-3">
+      {post.category && (
+        <span
+          className={`rounded-full px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-[0.16em] ${
+            dark ? "bg-gold text-ink" : "bg-bronze/15 text-bronze"
+          }`}
+        >
+          {post.category}
+        </span>
+      )}
+      <time
+        className={`text-xs font-medium uppercase tracking-[0.14em] ${
+          dark ? "text-white/55" : "text-ink/45"
+        }`}
+      >
+        {formatDate(post.date)}
+      </time>
+    </div>
+  )
+}
+
+function ReadMore({ post, dark = false }: { post: Post; dark?: boolean }) {
+  if (!post.link) return null
+  return (
+    <a
+      href={post.link}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`group mt-6 inline-flex items-center gap-2 text-sm font-semibold transition-colors ${
+        dark ? "text-gold hover:text-white" : "text-accent hover:text-ink"
+      }`}
+    >
+      {post.linkLabel || "Read more"}
+      <ExternalLink className="size-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+    </a>
+  )
+}
+
+function FeaturedPost({ post }: { post: Post }) {
+  return (
+    <article className="overflow-hidden rounded-2xl bg-ink text-white">
+      <div className="grid lg:grid-cols-2">
+        <div className="px-8 py-12 sm:px-12 sm:py-14">
+          <Meta post={post} dark />
+          <h2 className="mt-6 font-display text-3xl font-bold leading-tight sm:text-4xl">
+            {post.title}
+          </h2>
+          <div className="mt-5 space-y-4 text-base leading-relaxed text-white/70">
+            {post.body.split("\n\n").map((para, j) => (
+              <p key={j}>{para}</p>
+            ))}
+          </div>
+          <ReadMore post={post} dark />
+        </div>
+
+        {post.image ? (
+          <div className="min-h-64 bg-white/5">
+            <img
+              src={post.image}
+              alt={post.imageAlt || post.title}
+              className="h-full w-full object-cover"
+              onError={(e) => {
+                e.currentTarget.style.display = "none"
+              }}
+            />
+          </div>
+        ) : (
+          // No image: a gold wash keeps the tile from reading as a dead half.
+          <div
+            className="hidden items-center justify-center lg:flex"
+            style={{
+              background:
+                "radial-gradient(70% 70% at 60% 40%, rgba(233,182,102,0.22) 0%, transparent 70%)",
+            }}
+            aria-hidden
+          >
+            <img
+              src="/seal.png"
+              alt=""
+              className="w-48 opacity-25 drop-shadow-[0_20px_40px_rgba(0,0,0,0.5)]"
+            />
+          </div>
+        )}
+      </div>
+    </article>
+  )
+}
+
+function PostCard({ post }: { post: Post }) {
+  return (
+    <article className="flex flex-col overflow-hidden rounded-2xl border border-ink/10 bg-white transition-colors hover:border-bronze/40">
+      {post.image && (
+        <img
+          src={post.image}
+          alt={post.imageAlt || post.title}
+          className="h-48 w-full object-cover"
+          onError={(e) => {
+            e.currentTarget.style.display = "none"
+          }}
+        />
+      )}
+      <div className="flex flex-1 flex-col p-8">
+        <Meta post={post} />
+        <h2 className="mt-4 font-display text-xl font-bold leading-tight text-ink">
+          {post.title}
+        </h2>
+        <div className="mt-3 space-y-3 text-sm leading-relaxed text-foreground/70">
+          {post.body.split("\n\n").map((para, j) => (
+            <p key={j}>{para}</p>
+          ))}
+        </div>
+        <div className="mt-auto">
+          <ReadMore post={post} />
+        </div>
+      </div>
+    </article>
+  )
 }
 
 export function News() {
@@ -51,56 +178,16 @@ export function News() {
             </p>
           </div>
         ) : (
-          <div className="mt-14 space-y-14">
-            {posts.map((post, i) => (
-              <article
-                key={`${post.date}-${i}`}
-                className={i > 0 ? "border-t border-ink/10 pt-14" : ""}
-              >
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium uppercase tracking-wide">
-                  <time className="text-ink/50">{formatDate(post.date)}</time>
-                  {post.category && (
-                    <>
-                      <span className="text-ink/25">·</span>
-                      <span className="text-accent">{post.category}</span>
-                    </>
-                  )}
-                </div>
-
-                <h2 className="mt-3 font-display text-2xl font-bold leading-tight text-ink sm:text-3xl">
-                  {post.title}
-                </h2>
-
-                {post.image && (
-                  <img
-                    src={post.image}
-                    alt={post.imageAlt || post.title}
-                    className="mt-6 w-full rounded-lg border border-ink/10 object-cover"
-                    onError={(e) => {
-                      e.currentTarget.style.display = "none"
-                    }}
-                  />
-                )}
-
-                <div className="mt-5 space-y-4 text-base leading-relaxed text-foreground/75">
-                  {post.body.split("\n\n").map((para, j) => (
-                    <p key={j}>{para}</p>
-                  ))}
-                </div>
-
-                {post.link && (
-                  <a
-                    href={post.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-ink underline underline-offset-4 transition-colors hover:text-accent"
-                  >
-                    {post.linkLabel || "Read more"}
-                    <ExternalLink className="size-4" />
-                  </a>
-                )}
-              </article>
-            ))}
+          <div className="mt-14 space-y-6">
+            {/* Lead story gets the full-width treatment; the rest tile below. */}
+            <FeaturedPost post={posts[0]} />
+            {posts.length > 1 && (
+              <div className="grid gap-6 sm:grid-cols-2">
+                {posts.slice(1).map((post, i) => (
+                  <PostCard key={`${post.date}-${i}`} post={post} />
+                ))}
+              </div>
+            )}
           </div>
         )}
 
