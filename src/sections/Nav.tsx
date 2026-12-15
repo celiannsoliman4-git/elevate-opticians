@@ -99,7 +99,7 @@ const navGroups: { label: string; href: string; items?: NavItem[] }[] = [
   { label: "For Associations", href: "#state-associations" },
   {
     label: "Support Us",
-    href: "#sponsorship",
+    href: "#sponsors",
     items: [
       { href: "#sponsors", label: "Our Sponsors", icon: Award },
       { href: "#sponsorship", label: "Sponsorship & Donations", icon: Handshake },
@@ -118,7 +118,7 @@ const links: NavItem[] = [
   { href: "#certification", label: "Get Certified", icon: GraduationCap },
   { href: "#state-associations", label: "For Associations", icon: Map },
   { href: "#sponsors", label: "Our Sponsors", icon: Award },
-  { href: "#sponsorship", label: "Support Us", icon: Handshake },
+  { href: "#sponsorship", label: "Sponsorship & Donations", icon: Handshake },
   { href: "#shop", label: "Shop", icon: ShoppingBag },
   { href: "#our-opticians", label: "Our Opticians", icon: GraduationCap },
   { href: "#faq", label: "FAQ", icon: HelpCircle },

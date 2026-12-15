@@ -7,7 +7,7 @@ const quickLinks = [
   { label: "Study Resources", href: "/#resources", icon: BookOpen },
   { label: "Events", href: "/calendar", icon: CalendarDays },
   { label: "State Associations", href: "/#state-associations", icon: Map },
-  { label: "Support Us", href: "/#sponsorship", icon: Handshake },
+  { label: "Support Us", href: "/#sponsors", icon: Handshake },
 ]
 
 export function QuickLinks() {
