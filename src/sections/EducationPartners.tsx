@@ -30,7 +30,7 @@ export function EducationPartners() {
                 key={p.name}
                 onClick={() => setSelected(isSelected ? null : i)}
                 aria-expanded={isSelected}
-                className={`flex flex-col items-center rounded-2xl border bg-white p-6 text-center transition-colors ${
+                className={`flex h-full flex-col items-center rounded-2xl border bg-white px-5 py-7 text-center transition-colors ${
                   isSelected
                     ? "border-bronze ring-1 ring-bronze"
                     : "border-ink/10 hover:border-bronze/50"
@@ -54,13 +54,18 @@ export function EducationPartners() {
                       .join("")}
                   </span>
                 )}
-                <p className="mt-4 font-display text-lg font-bold text-ink">
-                  {p.name.split(",")[0]}
-                </p>
-                <p className="mt-2 text-xs font-medium uppercase tracking-[0.2em] text-ink/50">
-                  {p.title}
-                </p>
-                <span className="mt-3 text-xs font-medium uppercase tracking-wide text-accent">
+                {/* flex-1 lets the name block absorb the height difference
+                    between one- and three-line names, so "Read bio" sits on
+                    the same baseline in every card. */}
+                <div className="mt-5 flex flex-1 flex-col items-center justify-start">
+                  <p className="font-display text-base font-bold leading-snug text-ink">
+                    {p.name.split(",")[0]}
+                  </p>
+                  <p className="mt-2 text-[0.65rem] font-medium uppercase tracking-[0.18em] text-ink/50">
+                    {p.title}
+                  </p>
+                </div>
+                <span className="mt-5 text-xs font-semibold uppercase tracking-wide text-accent underline decoration-accent/30 underline-offset-4">
                   {isSelected ? "Hide bio" : "Read bio"}
                 </span>
               </button>

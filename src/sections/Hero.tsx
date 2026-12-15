@@ -17,28 +17,28 @@ export function Hero() {
 
       <div className="relative mx-auto grid max-w-7xl gap-16 px-6 pb-20 pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:px-10 lg:pb-28 lg:pt-24">
         <div>
-          <p className="mb-6 text-xs font-medium uppercase tracking-[0.32em] text-gold">
-            Founded 2020 · Serving Opticians Nationwide
+          <p className="mb-6 text-xs font-medium uppercase tracking-[0.3em] text-gold">
+            Serving Opticians Nationwide
           </p>
 
-          <h1 className="font-display text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
-            You don't have to
-            <br />
-            study for the <span className="italic text-gold">American Board of Opticianry (ABO)</span>
-            <br />
-            alone.
+          <h1 className="font-display text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
+            You don't have to study{" "}
+            <span className="italic text-gold">alone</span>.
           </h1>
 
-          <p className="mt-8 max-w-xl text-lg text-white/80">
+          <p className="mt-8 max-w-xl text-lg leading-relaxed text-white/80">
             Elevate Opticians is a volunteer-led mentorship community helping
-            opticians across the country earn their American Board of Opticianry (ABO)
-            certification — and partnering with state associations to build that
-            support everywhere.
+            opticians across the country earn their American Board of
+            Opticianry (ABO) certification. Free, always, and open to every
+            optician in every state.
           </p>
 
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Button asChild size="lg" variant="bronze">
               <a href="#join">Join a Study Session</a>
+            </Button>
+            <Button asChild size="lg" variant="outlineLight">
+              <a href="#state-associations">For State Associations</a>
             </Button>
           </div>
 
@@ -61,12 +61,16 @@ export function Hero() {
       </div>
 
       <div className="relative border-t border-white/10 bg-ink/60">
-        <div className="mx-auto flex max-w-7xl items-center gap-6 overflow-hidden px-6 py-4 text-xs uppercase tracking-[0.3em] text-white/50 lg:px-10">
-          <span className="text-gold">✓ 6+ Years of Mentorship</span>
-          <span className="h-1 w-1 rounded-full bg-white/30" />
-          <span>✓ 25 and Counting — American Board of Opticianry (ABO) Certified Graduates</span>
-          <span className="h-1 w-1 rounded-full bg-white/30" />
-          <span className="hidden sm:inline">✓ Always Free</span>
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-6 gap-y-2 px-6 py-5 text-xs uppercase tracking-[0.22em] text-white/55 lg:px-10">
+          <span>Founded 2020</span>
+          <span className="h-1 w-1 rounded-full bg-white/25" />
+          <span>6+ Years of Mentorship</span>
+          <span className="h-1 w-1 rounded-full bg-white/25" />
+          <span>26 Certified Graduates</span>
+          <span className="h-1 w-1 rounded-full bg-white/25" />
+          <span>Volunteer Led</span>
+          <span className="h-1 w-1 rounded-full bg-white/25" />
+          <span className="text-gold">Always Free</span>
         </div>
       </div>
     </section>

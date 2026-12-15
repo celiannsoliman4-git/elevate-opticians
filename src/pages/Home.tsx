@@ -1,4 +1,5 @@
 import { Hero } from "@/sections/Hero"
+import { HomeTiles } from "@/sections/HomeTiles"
 import { Mission } from "@/sections/Mission"
 import { Founder } from "@/sections/Founder"
 import { EducationPartners } from "@/sections/EducationPartners"
@@ -20,6 +21,7 @@ export function Home() {
   return (
     <>
       <Hero />
+      <HomeTiles />
       <Mission />
       <Founder />
       <EducationPartners />

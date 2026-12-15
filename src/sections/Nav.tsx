@@ -1,6 +1,7 @@
 import { useState } from "react"
 import { Link } from "react-router-dom"
 import {
+  ChevronDown,
   Menu,
   X,
   Heart,
@@ -11,7 +12,6 @@ import {
   Newspaper,
   Scale,
   Map,
-  UserPlus,
   ShoppingBag,
   Handshake,
   type LucideIcon,
@@ -72,7 +72,43 @@ function SocialLinks() {
   )
 }
 
-const links: { href: string; label: string; icon: LucideIcon }[] = [
+type NavItem = { href: string; label: string; icon: LucideIcon }
+
+// Desktop top bar: six top-level entries, some opening a short menu. Keeping
+// the bar to six keeps it on one line down to ~1100px.
+const navGroups: { label: string; href: string; items?: NavItem[] }[] = [
+  {
+    label: "About",
+    href: "#mission",
+    items: [
+      { href: "#mission", label: "Our Story", icon: Heart },
+      { href: "#education-partners", label: "Partners", icon: Users2 },
+      { href: "#our-opticians", label: "Our Opticians", icon: GraduationCap },
+    ],
+  },
+  {
+    label: "Get Certified",
+    href: "#certification",
+    items: [
+      { href: "#certification", label: "Why Certify", icon: GraduationCap },
+      { href: "#resources", label: "Study Resources", icon: BookOpen },
+    ],
+  },
+  { label: "News & Events", href: "#news" },
+  { label: "For Associations", href: "#state-associations" },
+  {
+    label: "Support Us",
+    href: "#sponsorship",
+    items: [
+      { href: "#sponsorship", label: "Sponsorship & Donations", icon: Handshake },
+      { href: "#shop", label: "Shop", icon: ShoppingBag },
+    ],
+  },
+  { label: "FAQ", href: "#faq" },
+]
+
+// Mobile drawer shows everything, flat.
+const links: NavItem[] = [
   { href: "#mission", label: "Our Story", icon: Heart },
   { href: "#education-partners", label: "Partners", icon: Users2 },
   { href: "#resources", label: "Resources", icon: BookOpen },
@@ -85,6 +121,52 @@ const links: { href: string; label: string; icon: LucideIcon }[] = [
   { href: "#faq", label: "FAQ", icon: HelpCircle },
   { href: "#legal", label: "Legal", icon: Scale },
 ]
+
+function DesktopNav() {
+  return (
+    <nav className="hidden items-center gap-0.5 lg:flex">
+      {navGroups.map((g) => (
+        <div key={g.label} className="group relative">
+          <a
+            href={`/${g.href}`}
+            className="flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-medium text-white/80 transition-colors hover:bg-white/10 hover:text-white"
+          >
+            {g.label}
+            {g.items && (
+              <ChevronDown
+                className="size-3.5 text-white/50 transition-transform duration-150 group-hover:rotate-180"
+                strokeWidth={2}
+              />
+            )}
+          </a>
+
+          {g.items && (
+            // pt-1 keeps the hover target continuous between the trigger and
+            // the menu, so the menu doesn't close in the gap.
+            <div className="invisible absolute left-0 top-full z-50 pt-1 opacity-0 transition-opacity duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+              <ul className="w-56 rounded-lg border border-white/10 bg-ink py-2 shadow-2xl shadow-black/50">
+                {g.items.map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <li key={item.href}>
+                      <a
+                        href={`/${item.href}`}
+                        className="flex items-center gap-2.5 px-4 py-2.5 text-sm text-white/75 transition-colors hover:bg-white/10 hover:text-white"
+                      >
+                        <Icon className="size-4 shrink-0" strokeWidth={1.75} />
+                        {item.label}
+                      </a>
+                    </li>
+                  )
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
+      ))}
+    </nav>
+  )
+}
 
 function NavLinks({
   onNavigate,
@@ -146,7 +228,7 @@ function Logo({ collapsed = false }: { collapsed?: boolean }) {
     >
       <img src="/seal.png" alt="Elevate Opticians seal" className="h-10 w-10 rounded-full" />
       {!collapsed && (
-        <span className="font-display text-base font-bold text-white">
+        <span className="whitespace-nowrap font-display text-base font-bold text-white">
           Elevate Opticians
         </span>
       )}
@@ -154,89 +236,38 @@ function Logo({ collapsed = false }: { collapsed?: boolean }) {
   )
 }
 
-export function Nav({
-  collapsed = false,
-  onToggleCollapse,
-}: {
-  collapsed?: boolean
-  onToggleCollapse?: () => void
-}) {
+export function Nav() {
   const [open, setOpen] = useState(false)
 
   return (
     <>
-      {/* Desktop sidebar */}
-      <aside
-        className={`fixed inset-y-0 left-0 z-40 hidden flex-col overflow-hidden bg-ink py-5 transition-[width] duration-200 lg:flex ${
-          collapsed ? "w-[72px] px-3" : "w-64 px-5"
-        }`}
-      >
-        <div className="shrink-0">
-          <div
-            className={`flex items-center ${
-              collapsed ? "justify-center" : "justify-between gap-2"
-            }`}
-          >
-            {!collapsed && <Logo collapsed={collapsed} />}
-            <button
-              onClick={onToggleCollapse}
-              title={collapsed ? "Expand menu" : "Collapse menu"}
-              aria-label={collapsed ? "Expand menu" : "Collapse menu"}
-              aria-expanded={!collapsed}
-              className="text-white/80 transition-colors hover:text-gold"
-            >
-              <Menu className="size-6" />
-            </button>
-          </div>
-          {collapsed && (
-            <a href="/#top" title="Elevate Opticians" className="mt-4 flex justify-center">
-              <img
-                src="/seal.png"
-                alt="Elevate Opticians seal"
-                className="h-10 w-10 rounded-full"
-              />
-            </a>
-          )}
-          {!collapsed && <SocialLinks />}
-        </div>
-        {/* min-h-0 lets this shrink below its content, so on short screens the
-            nav scrolls internally instead of pushing the CTA off-screen */}
-        <nav className="mt-3 min-h-0 flex-1 overflow-y-auto">
-          <NavLinks collapsed={collapsed} />
-        </nav>
-        <div className="shrink-0 space-y-3 border-t border-white/10 pt-4">
-          {!collapsed && (
-            <p className="px-1 text-xs leading-relaxed text-white/50 [@media(max-height:780px)]:hidden">
-              100% Free · Open to Everyone
+      <header className="sticky top-0 z-50 border-b border-white/10 bg-ink">
+        {/* Utility strip: social + the free promise, kept out of the main bar */}
+        <div className="hidden border-b border-white/10 lg:block">
+          <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-2 lg:px-10">
+            <p className="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-white/45">
+              100% Free · Open to Every Optician
             </p>
-          )}
-          {collapsed ? (
-            <a
-              href="/#join"
-              title="Join Free"
-              aria-label="Join Free"
-              className="flex items-center justify-center rounded-md bg-white px-2 py-2.5 text-ink transition-colors hover:bg-gold"
-            >
-              <UserPlus className="size-4" strokeWidth={1.75} />
-            </a>
-          ) : (
-            <Button asChild className="w-full bg-white text-ink hover:bg-white/90">
+            <SocialLinks />
+          </div>
+        </div>
+
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3.5 lg:px-10">
+          <Logo />
+          <DesktopNav />
+          <div className="hidden lg:block">
+            <Button asChild className="bg-white text-ink hover:bg-gold">
               <a href="/#join">Join Free</a>
             </Button>
-          )}
+          </div>
+          <button
+            className="text-white lg:hidden"
+            onClick={() => setOpen(true)}
+            aria-label="Open menu"
+          >
+            <Menu className="size-6" />
+          </button>
         </div>
-      </aside>
-
-      {/* Mobile top bar */}
-      <header className="sticky inset-x-0 top-0 z-50 flex items-center justify-between bg-ink px-5 py-3 lg:hidden">
-        <Logo />
-        <button
-          className="text-white"
-          onClick={() => setOpen(true)}
-          aria-label="Open menu"
-        >
-          <Menu className="size-6" />
-        </button>
       </header>
 
       {/* Mobile drawer */}

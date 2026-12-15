@@ -72,27 +72,51 @@ export function StateAssociations() {
             <p className="text-xs font-medium uppercase tracking-[0.32em] text-gold">
               A Resource For
             </p>
-            <ul className="mt-6 flex flex-wrap gap-x-10 gap-y-4">
-              {statesServed.map((s) => (
-                <li key={s.state}>
-                  <p className="font-display text-xl font-bold text-white">
-                    {s.state}
-                  </p>
-                  {s.url ? (
-                    <a
-                      href={s.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-0.5 inline-flex items-center gap-1.5 text-sm text-white/65 underline underline-offset-4 transition-colors hover:text-gold"
-                    >
-                      {s.org}
-                      <ExternalLink className="size-3.5" />
-                    </a>
-                  ) : (
-                    <p className="mt-0.5 text-sm text-white/65">{s.org}</p>
-                  )}
-                </li>
-              ))}
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+              {statesServed.map((s) => {
+                const inner = (
+                  <>
+                    {s.logo && (
+                      <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-white p-2">
+                        <img
+                          src={s.logo}
+                          alt=""
+                          className="max-h-full max-w-full object-contain"
+                        />
+                      </span>
+                    )}
+                    <span className="min-w-0">
+                      <span className="block font-display text-xl font-bold text-white">
+                        {s.state}
+                      </span>
+                      <span className="mt-0.5 flex items-center gap-1.5 text-sm text-white/65">
+                        {s.org}
+                        {s.url && <ExternalLink className="size-3.5 shrink-0" />}
+                      </span>
+                    </span>
+                  </>
+                )
+
+                const base =
+                  "flex items-center gap-4 rounded-lg border border-white/15 bg-white/[0.04] p-5"
+
+                return (
+                  <li key={s.state}>
+                    {s.url ? (
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`${base} transition-colors hover:border-gold/50`}
+                      >
+                        {inner}
+                      </a>
+                    ) : (
+                      <div className={base}>{inner}</div>
+                    )}
+                  </li>
+                )
+              })}
             </ul>
           </div>
         )}
