@@ -75,27 +75,40 @@ export const sponsorAnOptician = {
 // change `partnersHeading` if a formal sponsorship is in place.
 export const partnersHeading = "Organizations we work with"
 
-export const partnerLogos: { name: string; logo: string; url?: string }[] = [
+// `role` is a short category label shown under the logo. Leave it off for any
+// organization whose brand guidelines don't allow an accompanying description.
+export const partnerLogos: {
+  name: string
+  logo: string
+  url?: string
+  role?: string
+}[] = [
   {
     name: "UUniversity",
     logo: "/partners/uuniversity.png",
     url: "https://www.uuniversity.com/",
+    role: "Education",
   },
   {
     name: "ASB Opticianry Education Services",
     logo: "/partners/asb.png",
     url: "https://www.asbopticianry.com/",
+    role: "Education",
   },
   {
     name: "D&D Management Services",
     logo: "/partners/dd-management.png",
+    role: "Association Management",
   },
   {
     name: "Buhay Photography",
     logo: "/partners/buhay-photography.png",
     url: "https://www.buhayphotography.com/",
+    role: "Photography",
   },
   {
+    // Cooley's brand guidelines call for the mark to appear unmodified and
+    // without an accompanying description, so no `role` here.
     name: "Cooley LLP",
     logo: "/partners/cooley.png",
     url: "https://www.cooley.com/",
@@ -104,6 +117,7 @@ export const partnerLogos: { name: string; logo: string; url?: string }[] = [
     name: "Golden State Opticians",
     logo: "/partners/golden-state-opticians.png",
     url: "https://www.goldenstateopticians.org/",
+    role: "State Association",
   },
 ]
 
