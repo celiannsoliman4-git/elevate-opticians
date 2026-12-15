@@ -16,7 +16,7 @@ export function Graduates() {
           Our Opticians
         </p>
         <h2 className="mt-6 font-display text-3xl font-bold text-ink sm:text-4xl">
-          25 certified — and counting
+          26 certified — and counting
         </h2>
         <h3 className="mt-10 font-display text-xl font-bold text-ink">
           Our graduates

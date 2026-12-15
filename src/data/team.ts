@@ -86,9 +86,9 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Decades have passed being with the industry and learning things being an Optometric Assistant. It became a routine. Mastering it is another. You think you know everything but I will quote one person that once told me “The MORE you know the LESS you know.” Kiara is the one person that had checked in with me and followed through the goals I have in mind that I have never pushed through. When I told her I wanted to be a licensed optician ever since, she is that one person that ignited that desire to finally put things into works. She had led me to Elevate Opticians and helped me get to know other participants with the same purpose. Everyone is learning together and helping each other in understanding the concepts we have yet to learn and have not encountered on our day to day work.\n\nI am grateful for the Elevate Opticians in helping me prepare for the ABO exam, guiding me with the right resources and connecting me with the people in the field who has the same vision and goal. But most importantly, I am thankful for the community and the space they created in believing in people like me who wants to take their profession one step further to continue to provide better eye care and visual needs that our patient deserves. That we all deserve.",
+      "I spent decades in this industry learning as an Optometric Assistant. It became routine. Mastering it is another thing entirely. You think you know everything, but I will quote one person who once told me, “The MORE you know, the LESS you know.”\n\nKiara is the one person who checked in with me and followed through on the goals I had in mind but had never pushed myself to reach. When I told her I had wanted to be a licensed optician for as long as I could remember, she was the one who ignited that desire and finally put things into motion. She led me to Elevate Opticians and helped me get to know other participants with the same purpose. Everyone learns together and helps each other understand the concepts we have yet to cover and have not encountered in our day to day work.\n\nI am grateful to Elevate Opticians for helping me prepare for the ABO exam, guiding me to the right resources, and connecting me with people in the field who share the same vision and goal. But most importantly, I am thankful for the community and the space they created, for believing in people like me who want to take their profession one step further and continue to provide the better eye care and vision our patients deserve. That we all deserve.",
     name: "Karen Gonzales Mendoza Cristobal",
-    detail: "Optometric Assistant · Preparing for the ABO",
+    detail: "ABO Certified",
   },
   {
     quote:
@@ -215,4 +215,5 @@ export const graduates: Graduate[] = [
   { name: "Heba Schindech-Baltodano" },
   { name: "Win Phone Hein" },
   { name: "Mary" },
+  { name: "Karen Gonzales Mendoza Cristobal" },
 ]
