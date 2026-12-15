@@ -17,7 +17,7 @@ export function Testimonials() {
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <h3 className="font-display text-xl font-bold text-ink">
-              What graduates say
+              In their words
             </h3>
           </div>
           <p className="text-xs font-medium uppercase tracking-wide text-ink/40">
@@ -36,6 +36,9 @@ export function Testimonials() {
           ))}
           <p className="mt-6 font-display text-sm font-semibold text-ink">
             {t.name}
+          </p>
+          <p className="mt-1 text-xs uppercase tracking-wide text-ink/50">
+            {t.detail}
           </p>
         </div>
 
