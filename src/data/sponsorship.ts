@@ -75,6 +75,22 @@ export const sponsorAnOptician = {
 // change `partnersHeading` if a formal sponsorship is in place.
 export const partnersHeading = "Organizations we work with"
 
+// Given top billing above the supporter grid. Set to null when there isn't one.
+export const featuredSponsor: {
+  name: string
+  logo: string
+  tagline?: string
+  blurb?: string
+  url?: string
+} | null = {
+  name: "K-Mars Optical",
+  logo: "/partners/k-mars-optical.png",
+  tagline: "Your Lab Partner",
+  blurb:
+    "K-Mars Optical backs Elevate Opticians so that certification prep stays free for every optician who needs it.",
+  url: "https://kmarsoptical.com",
+}
+
 // `role` is a short category label shown under the logo. Leave it off for any
 // organization whose brand guidelines don't allow an accompanying description.
 export const partnerLogos: {
